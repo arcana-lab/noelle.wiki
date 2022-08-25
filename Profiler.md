@@ -20,7 +20,7 @@ The profile provides information on the number of times X is executed, where X i
 * **Total** is the number of dynamic instructions executed within X for the execution of the whole program, this _does_ count the instructions executed by callees.
   * `uint64_t value = hot->getTotalInstructions(&X);`
 * **Invocations** is the number of times X is invoked (i.e. called function, loop entered, etc.).
-  * `uint64_t value = hot->getInvocations(&X);
+  * `uint64_t value = hot->getInvocations(&X);`
 
 ## Coverage
 NOELLE also provides coverage information at various granularities. The coverage, as defined by NOELLE, is the percentage of time that the program spends in X as a proportion of the total dynamic instructions the executed in the whole program.
