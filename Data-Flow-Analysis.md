@@ -4,7 +4,7 @@ New compiler transformations need to understand specific and new code properties
 ## DFA Abstraction
 For each point in a program, a DFA combines information about all possible run time instances of the same program point.
 **Data-flow Value** is the set of all possible program states that can be observed at a given program point.
-** Data-flow Analysis** computes IN and OUT sets by computing the DFA-specific transfer functions.
+**Data-flow Analysis** computes IN and OUT sets by computing the DFA-specific transfer functions.
 
 ## Transfer Functions
 A transfer function, _f_, relates relates the data-flow values before and after and instruction, _i_.
