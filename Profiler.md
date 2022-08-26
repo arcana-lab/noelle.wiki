@@ -1,6 +1,15 @@
 # Profiling code with NOELLE
 NOELLE provides an easy to use wrapper for LLVM's profiler. The result is a bitcode with metadata embedded in it that NOELLE's hot profiler can read to provide dynamic profiling information in the middle-end.
 
+## Generating Profile
+You can generate and embed the profile metadata  with NOELLE's tools.
+```
+noelle-prof-coverage program.bc binary_to_profile
+./binary_to_profile <program inputs>
+noelle-meta-prof-embed default.profraw program.bc –o program_with_profile.bc
+```
+
+## Fetching Profile
 You can fetch the profiles through NOELLE's HotProfiler abstraction.
 ```
 // Fetching NOELLE
