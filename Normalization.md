@@ -5,4 +5,4 @@ NOELLE provides multiple tools to normalize an LLVM bitcode.
 
 `noelle-simplification`
 
-...
+`noelle-loop-norm`
