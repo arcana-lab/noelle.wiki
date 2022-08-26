@@ -1,20 +1,20 @@
 ## Check out projects built with NOELLE
-CPF
+- CPF
 [Code]()
 [Paper]()
 
-CCK
+- CCK
 [Code](https://github.com/arcana-lab/cck)
 [Paper]()
 
-CARAT
+- CARAT
 [Code]()
 [Paper]()
 
-WARIO
+- WARIO
 [Code]()
 [Paper]()
 
-Compiler Timing
+- Compiler Timing
 [Code]()
 [Paper]()
