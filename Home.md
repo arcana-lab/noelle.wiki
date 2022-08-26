@@ -3,8 +3,7 @@
 This wiki is meant to consolidate information about how to use NOELLE and provides additional educational material about the abstractions NOELLE provides.
 
 ## Table of Contents
-- [Description](#description)
-- [Version](#version)
+- [[NOELLE]]
 
 ## Disclaimer
 This wiki is a living document that is still under construction. If you find any issues with this wiki please open a new issue with the `wiki` label. If you would like to join the documentation initiative for NOELLE, contact [Tommy McMichen](https://github.com/tommymcm).
