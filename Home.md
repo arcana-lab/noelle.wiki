@@ -12,7 +12,7 @@ This wiki is a living document that is still under construction. If you find any
 In addition to this wiki, you can find:
 - a [video](https://www.youtube.com/watch?v=whORNUUWIjI&t=7s) introducing NOELLE
 - the [paper](http://www.cs.northwestern.edu/~simonec/files/Research/papers/HELIX_CGO_2022.pdf)
-- the slides we use in the class [Advanced Topics in Compilers](http://www.cs.northwestern.edu/~simonec/ATC.html)
+- the slides and tutorial videos we use in the class [Advanced Topics in Compilers](http://www.cs.northwestern.edu/~simonec/ATC.html)
 
 Most of the internal code is documented by the comments within the code. You can fall back to them whenever the wiki does not provide the information.
 
