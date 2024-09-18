@@ -96,7 +96,7 @@ auto heavy = []() {
 
 log.debug() << "Result: " << heavy << "\n";
 ```
-If 
+
 
 ## The JSON file
 
