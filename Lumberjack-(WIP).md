@@ -90,13 +90,17 @@ JohnDoe: End
 ### Lambdas
 
 ```C++
-auto heavy = []() {
+int i = 0;
+auto heavy = [&i]() {
+  i++;
   return "This string took long to compute";
 };
 
 log.debug() << "Result: " << heavy << "\n";
 ```
-
+Lambdas are conditinally invoked.
+The return value of a lambda will be computed only if the message will be displayed.
+In the example above, if debug messages are disabled, `i` will be zero after the call.
 
 ## The JSON file
 
