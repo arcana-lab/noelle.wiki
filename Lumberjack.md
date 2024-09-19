@@ -39,7 +39,7 @@ Logger log(NoelleLumberjack, "JohnDoe");
 // now, you can edit the JSON file and override the verbosity for "JohnDoe"
 ```
 
-## Basic messages
+## Messages
 ```C++
 log.level(LOG_BYPASS) << "This message is printed no matter what\n";
 log.level(LOG_DEBUG) << "Debug message\n";
@@ -60,41 +60,35 @@ JohnDoe: Info message
 
 ## Indented sections
 ```C++
+log.info() << "Start\n";
 log.debug() << "Message 1\n";
-log.openIndent();
+log.openSection("Details");
 log.debug() << "Message 2\n";
 log.openIndent();
 log.debug() << "Message 3\n";
-log.closeIndent();
+log.debug() << *V->getType() << "\n";
 log.closeIndent();
 log.debug() << "Message 4\n";
-```
-will produce:
-```
-JohnDoe: Message 1
-JohnDoe:   Message 2
-JohnDoe:     Message 3
-JohnDoe: Message 4
-```
-
-## Named sections
-
-```C++
-log.info() << "Start";
-log.openSection("Details");
-log.debug() << "Some ...\n";
-log.debug() << "... details\n";
 log.closeSection();
-log.info() << "End";
+log.info() << "End\n";
+
 ```
-will produce:
+with verbosity level 2 (debug+info) will produce:
 ```
 JohnDoe: Start
-JohnDoe: Details: Some ...
-JohnDoe: Details: ... details
+JohnDoe: Message 1
+JohnDoe: Details: Message 2
+JohnDoe: Details:   Message 3
+JohnDoe: Details:   i32
+JohnDoe: Details: Message 4
 JohnDoe: End
 ```
-
+and with verbosity level 1 (info only) will produce:
+```
+JohnDoe: Start
+JohnDoe: Message 1
+JohnDoe: End
+```
 ## Lambdas
 
 Lambdas are conditinally invoked.
