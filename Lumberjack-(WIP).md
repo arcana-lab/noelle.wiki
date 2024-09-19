@@ -21,16 +21,14 @@ Change verbosity levels for `NoelleLumberjack` by editing the file reported by
 noelle-config --logs
 ```
 
-## Example
-
-### Initialization
+## Initialization
 ```C++
 Logger log(NoelleLumberjack, "JohnDoe");
 
 // now, you can edit the JSON file and override the verbosity for "JohnDoe"
 ```
 
-### Basic messages
+## Basic messages
 ```C++
 Logger log(NoelleLumberjack, "JohnDoe");
 
@@ -53,7 +51,7 @@ JohnDoe: Info message
 JohnDoe: This message is printed no matter what
 ```
 
-### Indented sections
+## Indented sections
 ```C++
 log.debug() << "Message 1\n";
 log.openIndent();
@@ -69,7 +67,7 @@ JohnDoe: Message 3
 
 ```
 
-### Named sections
+## Named sections
 
 ```C++
 log.info() << "Start";
@@ -87,7 +85,7 @@ JohnDoe: Details: ... details
 JohnDoe: End
 ```
 
-### Lambdas
+## Lambdas
 
 ```C++
 int i = 0;
@@ -102,13 +100,14 @@ Lambdas are conditinally invoked.
 The return value of a lambda will be computed only if the message will be displayed.
 In the example above, if debug messages are disabled, `i` will be zero after the call.
 
-## Objects with custom `.print()` methods
+## Objects with custom `print()` methods
 
 Some objects cannot be directly printed through `errs() <<` but are equipped with one or both of the following methods:
 - `void print(llvm::raw_ostream &stream)`
 - `void print(llvm::raw_ostream &stream, std::string prefix)`
 E.g.: `scc->print(errs())` or `scc->print(errs(), "MyClass")`.
-These objects are fully compatible with Lumberjack, in fact, any object equipped
+These objects are fully compatible with Lumberjack, in fact,
+when logging with `log.info() << obj`, the logger will automatically invoke `obj.print(...)` passing a prefix.
 
 ## The JSON file
 
