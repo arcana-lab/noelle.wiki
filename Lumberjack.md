@@ -122,6 +122,7 @@ log.info() << *scc;               // use this instead
 
 ## The JSON file
 
+The Noelle JSON configuration file is available at `noelle-config --logs` and looks like this:
 ```json
 {
   "default_verbosity": 1,
