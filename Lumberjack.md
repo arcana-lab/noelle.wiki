@@ -113,8 +113,8 @@ Some objects (e.g. `arcana::noelle:SCC`) cannot be directly printed through `raw
 - `void print(llvm::raw_ostream &stream)`
 - `void print(llvm::raw_ostream &stream, std::string prefix)`
 
-Lumberjack detects these possibilities, making object printable through the same function.
-When calling, say, `log.level(...) << obj`, the logger will automatically invoke `obj.print(...)` passing a prefix.
+Lumberjack detects these possibilities, making objects printable with no additional API complications.
+When calling, say, `log.info() << obj`, the logger will automatically invoke `obj.print(...)` passing an appropriate prefix.
 
 ```C++
 scc->print(errs(), "JohnDoe: ");  // avoid this
