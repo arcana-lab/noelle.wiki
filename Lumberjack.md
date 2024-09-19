@@ -56,15 +56,18 @@ JohnDoe: This message is printed no matter what
 log.debug() << "Message 1\n";
 log.openIndent();
 log.debug() << "Message 2\n";
-log.closeIndent();
+log.openIndent();
 log.debug() << "Message 3\n";
+log.closeIndent();
+log.closeIndent();
+log.debug() << "Message 4\n";
 ```
 will produce:
 ```
 JohnDoe: Message 1
 JohnDoe:   Message 2
-JohnDoe: Message 3
-
+JohnDoe:     Message 3
+JohnDoe: Message 4
 ```
 
 ## Named sections
@@ -87,27 +90,35 @@ JohnDoe: End
 
 ## Lambdas
 
+Lambdas are conditinally invoked.
+The return value of a lambda will be computed only if the message will be displayed.
+
 ```C++
 int i = 0;
-auto heavy = [&i]() {
+auto heavyLambda = [&i]() {
   i++;
   return "This string took long to compute";
 };
 
-log.debug() << "Result: " << heavy << "\n";
+log.debug() << "Result: " << heavyLambda << "\n";
 ```
-Lambdas are conditinally invoked.
-The return value of a lambda will be computed only if the message will be displayed.
+
 In the example above, if debug messages are disabled, `i` will be zero after the call.
+Notice that object being passed is the lambda variable and not it's return value.
 
 ## Objects with custom `print()` methods
 
-Some objects cannot be directly printed through `errs() <<` but are equipped with one or both of the following methods:
+Some objects (e.g. `arcana::noelle:SCC`) cannot be directly printed through `raw_ostream::operator<<()` because they are not native LLVM types, but they might be equipped with one or both of the following methods:
 - `void print(llvm::raw_ostream &stream)`
 - `void print(llvm::raw_ostream &stream, std::string prefix)`
-E.g.: `scc->print(errs())` or `scc->print(errs(), "MyClass")`.
-These objects are fully compatible with Lumberjack, in fact,
-when logging with `log.info() << obj`, the logger will automatically invoke `obj.print(...)` passing a prefix.
+
+Lumberjack detects these possibilities, making object printable through the same function.
+When calling, say, `log.level(...) << obj`, the logger will automatically invoke `obj.print(...)` passing a prefix.
+
+```C++
+scc->print(errs(), "JohnDoe: ");  // avoid this
+log.info() << *scc;               // use this instead
+```
 
 ## The JSON file
 
