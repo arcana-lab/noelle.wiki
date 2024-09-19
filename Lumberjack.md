@@ -91,12 +91,27 @@ JohnDoe: Start
 JohnDoe: Message 1
 JohnDoe: End
 ```
-When printing multi-line objects that don't have a dedicated method for printing with a prefix (e.g. BasicBlock)
+
+## Objects with custom `print()` methods
+
+Some objects (e.g. `arcana::noelle:SCC`) cannot be directly printed through `raw_ostream::operator<<()` because they are not native LLVM types, but they might be equipped with one or both of the following methods:
+- `void print(llvm::raw_ostream &stream)`
+- `void print(llvm::raw_ostream &stream, std::string prefix)`
+
+Lumberjack detects these possibilities, making objects printable with no additional API complications.
+When calling, say, `log.info() << obj`, the logger will automatically invoke `obj.print(...)` passing an appropriate prefix.
+
+For printing multi-line objects that don't have a dedicated method for printing with a prefix (e.g. BasicBlock)
 it is recommended to hide Lumberjack automatic prefix:
 ```C++
 BasicBlock &BB = ...;
 log.info().noPrefix() << BB << "\n";
 ```
+```C++
+scc->print(errs(), "JohnDoe: ");  // avoid this
+log.info() << *scc;               // use this instead
+```
+
 ## Lambdas
 
 Lambdas are conditinally invoked.
@@ -114,20 +129,6 @@ log.debug() << "Result: " << heavyLambda << "\n";
 
 In the example above, if debug messages are disabled, `i` will be zero after the call.
 Notice that object being passed is the lambda variable and not it's return value.
-
-## Objects with custom `print()` methods
-
-Some objects (e.g. `arcana::noelle:SCC`) cannot be directly printed through `raw_ostream::operator<<()` because they are not native LLVM types, but they might be equipped with one or both of the following methods:
-- `void print(llvm::raw_ostream &stream)`
-- `void print(llvm::raw_ostream &stream, std::string prefix)`
-
-Lumberjack detects these possibilities, making objects printable with no additional API complications.
-When calling, say, `log.info() << obj`, the logger will automatically invoke `obj.print(...)` passing an appropriate prefix.
-
-```C++
-scc->print(errs(), "JohnDoe: ");  // avoid this
-log.info() << *scc;               // use this instead
-```
 
 ## When building on Noelle ...
 
