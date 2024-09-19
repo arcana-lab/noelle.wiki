@@ -1,6 +1,6 @@
 # Using Lumberjack
 
-Lumberjack is a reusable log manager.
+[Lumberjack](src/core/lumberjack/include/arcana/noelle/core/Lumberjack.hpp) is a reusable log manager.
 It offers a single point of control for the desired verbosity.
 
 ## Overview
