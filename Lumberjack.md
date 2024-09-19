@@ -72,7 +72,7 @@ log.info() << "Message 1\n";
     log.debug() << *V->getType() << "\n";
     log.debug().noPrefix() << *V->getType() << "\n";
   }
-log.debug() << "Message 4\n";
+  log.debug() << "Message 4\n";
 }
 log.info() << "End\n";
 
