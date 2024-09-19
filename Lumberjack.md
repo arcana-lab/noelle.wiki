@@ -42,14 +42,14 @@ Logger log(NoelleLumberjack, "JohnDoe");
 ## Messages
 ```C++
 log.level(LOG_BYPASS) << "This message is printed no matter what\n";
-log.level(LOG_DEBUG) << "Debug message\n";
 log.level(LOG_INFO) << "Info message\n";
+log.level(LOG_DEBUG) << "Debug message\n";
 
 // or more concisely:
 
 log.bypass() << "This message is printed no matter what\n";
-log.debug() << "Debug message\n";
 log.info() << "Info message\n";
+log.debug() << "Debug message\n";
 ```
 will produce:
 ```
