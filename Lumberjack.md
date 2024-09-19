@@ -59,18 +59,21 @@ JohnDoe: Info message
 ```
 
 ## Sections
+Sections objects follow lexical scope, that is, are closed by their destructors.
 ```C++
 log.info() << "Start\n";
 log.info() << "Message 1\n";
-log.openSection("Details");
-log.debug() << "Message 2\n";
-log.openIndent();
-log.debug() << "Message 3\n";
-log.debug() << *V->getType() << "\n";
-log.debug().noPrefix() << *V->getType() << "\n";
-log.closeIndent();
+{
+  auto s1 = log.namedSection("Details");
+  log.debug() << "Message 2\n";
+  {
+    auto s2 = log.indentedSection();
+    log.debug() << "Message 3\n";
+    log.debug() << *V->getType() << "\n";
+    log.debug().noPrefix() << *V->getType() << "\n";
+  }
 log.debug() << "Message 4\n";
-log.closeSection();
+}
 log.info() << "End\n";
 
 ```
@@ -90,6 +93,13 @@ and with verbosity level 1 (info only) will produce:
 JohnDoe: Start
 JohnDoe: Message 1
 JohnDoe: End
+```
+For more involed control flows, sections can be opened and closed manually:
+```C++
+log.openIndentedSection();
+log.closeIndentedSection();
+log.openNamedSection("Name");
+log.closeNamedSection();
 ```
 
 ## Objects with custom `print()` methods
