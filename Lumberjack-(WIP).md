@@ -102,6 +102,14 @@ Lambdas are conditinally invoked.
 The return value of a lambda will be computed only if the message will be displayed.
 In the example above, if debug messages are disabled, `i` will be zero after the call.
 
+## Objects with custom `.print()` methods
+
+Some objects cannot be directly printed through `errs() <<` but are equipped with one or both of the following methods:
+- `void print(llvm::raw_ostream &stream)`
+- `void print(llvm::raw_ostream &stream, std::string prefix)`
+E.g.: `scc->print(errs())` or `scc->print(errs(), "MyClass")`.
+These objects are fully compatible with Lumberjack, in fact, any object equipped
+
 ## The JSON file
 
 ```json
