@@ -14,7 +14,7 @@ A `Lumberjack` object is bound to a JSON file that represents the single point o
 
 ## Verbosity levels
 
-Noelle has only one `Lumberjack` instance globally available called `NoelleLumberjack`.
+Noelle has only one globally available `Lumberjack` instance called `NoelleLumberjack`.
 Verbosity levels are 1 (called `info`) and 2 (called `debug`).
 Verbosity levels can be edited through a JSON file located at `$(noelle-config --logs)` that looks like this:
 ```json
@@ -28,6 +28,9 @@ Verbosity levels can be edited through a JSON file located at `$(noelle-config -
 }
 ```
 The `"default_verbosity"` level applies for all loggers that are not mentioned in the `"verbosity_override"` dictionary.
+- `0`: Logs are disabled
+- `1`: Only `log.info()` are enabled
+- `2`: Both `log.debug()` and `log.info()` are enabled
 
 ## Initialization
 ```C++
@@ -38,25 +41,21 @@ Logger log(NoelleLumberjack, "JohnDoe");
 
 ## Basic messages
 ```C++
-Logger log(NoelleLumberjack, "JohnDoe");
-
-// now, you can edit the JSON file and override the verbosity for "JohnDoe"
-
-log.debug() << "Debug message\n";
-log.info() << "Info message\n";
-log.bypass() << "This message is printed no matter what\n";
-
-// ..which are shorcuts for
-
+log.level(LOG_BYPASS) << "This message is printed no matter what\n";
 log.level(LOG_DEBUG) << "Debug message\n";
 log.level(LOG_INFO) << "Info message\n";
-log.level(LOG_BYPASS) << "This message is printed no matter what\n";
+
+// or more concisely:
+
+log.bypass() << "This message is printed no matter what\n";
+log.debug() << "Debug message\n";
+log.info() << "Info message\n";
 ```
 will produce:
 ```
+JohnDoe: This message is printed no matter what
 JohnDoe: Debug message
 JohnDoe: Info message
-JohnDoe: This message is printed no matter what
 ```
 
 ## Indented sections
