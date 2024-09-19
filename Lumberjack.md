@@ -61,7 +61,7 @@ JohnDoe: Info message
 ## Sections
 ```C++
 log.info() << "Start\n";
-log.debug() << "Message 1\n";
+log.info() << "Message 1\n";
 log.openSection("Details");
 log.debug() << "Message 2\n";
 log.openIndent();
