@@ -58,7 +58,7 @@ JohnDoe: Debug message
 JohnDoe: Info message
 ```
 
-## Indented sections
+## Sections
 ```C++
 log.info() << "Start\n";
 log.debug() << "Message 1\n";
