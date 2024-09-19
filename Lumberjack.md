@@ -100,16 +100,15 @@ Some objects (e.g. `arcana::noelle:SCC`) cannot be directly printed through `raw
 
 Lumberjack detects these possibilities, making objects printable with no additional API complications.
 When calling, say, `log.info() << obj`, the logger will automatically invoke `obj.print(...)` passing an appropriate prefix.
-
+```C++
+scc->print(errs(), "JohnDoe: ");  // avoid this
+log.info() << *scc;               // use this instead
+```
 For printing multi-line objects that don't have a dedicated method for printing with a prefix (e.g. BasicBlock)
 it is recommended to hide Lumberjack automatic prefix:
 ```C++
 BasicBlock &BB = ...;
 log.info().noPrefix() << BB << "\n";
-```
-```C++
-scc->print(errs(), "JohnDoe: ");  // avoid this
-log.info() << *scc;               // use this instead
 ```
 
 ## Lambdas
