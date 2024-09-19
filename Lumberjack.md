@@ -67,6 +67,7 @@ log.debug() << "Message 2\n";
 log.openIndent();
 log.debug() << "Message 3\n";
 log.debug() << *V->getType() << "\n";
+log.debug().noPrefix() << *V->getType() << "\n";
 log.closeIndent();
 log.debug() << "Message 4\n";
 log.closeSection();
@@ -80,6 +81,7 @@ JohnDoe: Message 1
 JohnDoe: Details: Message 2
 JohnDoe: Details:   Message 3
 JohnDoe: Details:   i32
+i32
 JohnDoe: Details: Message 4
 JohnDoe: End
 ```
@@ -88,6 +90,12 @@ and with verbosity level 1 (info only) will produce:
 JohnDoe: Start
 JohnDoe: Message 1
 JohnDoe: End
+```
+When printing multi-line objects that don't have a dedicated method for printing with a prefix (e.g. BasicBlock)
+it is recommended to hide Lumberjack automatic prefix:
+```C++
+BasicBlock &BB = ...;
+log.info().noPrefix() << BB << "\n";
 ```
 ## Lambdas
 
