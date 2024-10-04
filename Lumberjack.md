@@ -136,6 +136,7 @@ log.debug() << "Result: " << heavyLambda << "\n";
 
 In the example above, if debug messages are disabled, `i` will be zero after the call.
 Notice that object being passed is the lambda variable and not it's return value.
+**Note: ** Don't write side-effectful lambda to be used with the logger. You don't want the logic of the program to change with the verbosity, do you..
 
 ## When building on Noelle ...
 
