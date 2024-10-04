@@ -58,24 +58,28 @@ JohnDoe: Debug message
 JohnDoe: Info message
 ```
 
-## Sections
+## Sections and Guards
 Sections objects follow lexical scope, that is, are closed by their destructors.
 ```C++
 log.info() << "Start\n";
+
+auto g = log.guard();
+g.onExit(LOG_INFO, "Exit\n"); // called by dtor
+
 log.info() << "Message 1\n";
 {
   auto s1 = log.namedSection("Details");
   log.debug() << "Message 2\n";
   {
     auto s2 = log.indentedSection();
+    s2.onExit("Goodbye");
     log.debug() << "Message 3\n";
     log.debug() << *V->getType() << "\n";
     log.debug().noPrefix() << *V->getType() << "\n";
   }
   log.debug() << "Message 4\n";
 }
-log.info() << "End\n";
-
+// log.info() << "Exit\n"; // avoid this, use a guard instead
 ```
 with verbosity level 2 (debug+info) will produce:
 ```
@@ -84,6 +88,7 @@ JohnDoe: Message 1
 JohnDoe: Details: Message 2
 JohnDoe: Details:   Message 3
 JohnDoe: Details:   i32
+JohnDoe: Details: Goodbye
 i32
 JohnDoe: Details: Message 4
 JohnDoe: End
@@ -94,14 +99,7 @@ JohnDoe: Start
 JohnDoe: Message 1
 JohnDoe: End
 ```
-For more involed control flows, sections can be opened and closed manually:
-```C++
-log.openIndentedSection();
-log.closeIndentedSection();
-log.openNamedSection("Name");
-log.closeNamedSection();
-```
-
+Notice how the `Guard` object `g` will print `Exit` irrespective of where we leave its lexical scope.
 ## Objects with custom `print()` methods
 
 Some objects (e.g. `arcana::noelle:SCC`) cannot be directly printed through `raw_ostream::operator<<()` because they are not native LLVM types, but they might be equipped with one or both of the following methods:
@@ -111,7 +109,7 @@ Some objects (e.g. `arcana::noelle:SCC`) cannot be directly printed through `raw
 Lumberjack detects these possibilities, making objects printable with no additional API complications.
 When calling, say, `log.info() << obj`, the logger will automatically invoke `obj.print(...)` passing an appropriate prefix.
 ```C++
-scc->print(errs(), "JohnDoe: ");  // avoid this
+scc->print(errs(), "JohnDoe: ");  // avoid this if possible
 log.info() << *scc;               // use this instead
 ```
 For printing multi-line objects that don't have a dedicated method for printing with a prefix (e.g. BasicBlock)
