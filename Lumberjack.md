@@ -59,7 +59,8 @@ JohnDoe: Info message
 ```
 
 ## Sections and Guards
-Sections objects follow lexical scope, that is, are closed by their destructors.
+Sections objects follow lexical scope, that is, are closed by their destructors. A guard let you defer a log to the end of the object lifetime. Sections provide the `onExit()` method too.
+
 ```C++
 log.info() << "Start\n";
 
