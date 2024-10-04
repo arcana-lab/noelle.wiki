@@ -28,9 +28,9 @@ Verbosity levels can be edited through a JSON file located at `$(noelle-config -
 }
 ```
 The `"default_verbosity"` level applies for all loggers that are not mentioned in the `"verbosity_override"` dictionary.
-- `0`: Logs are disabled
-- `1`: Only `log.info()` are enabled
-- `2`: Both `log.debug()` and `log.info()` are enabled
+- `0`: Logs are disabled. It correspondes to `LOG_DISABLED`
+- `1`: Only `log.info()` are enabled. It correspondes to `LOG_INFO`
+- `2`: Both `log.debug()` and `log.info()` are enabled. It correspondes to `LOG_DEBUG`
 
 ## Initialization
 ```C++
