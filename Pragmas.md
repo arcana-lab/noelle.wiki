@@ -1,0 +1,83 @@
+_WARNING: Not yet integrated in master. Available in branch [pragma](https://github.com/arcana-lab/noelle/tree/pragma)._
+
+Noelle provides a set of special functions to mark and delimit code regions, just as you would do with `#pragma`s attached to a compound statement in C/C++.
+
+## Example (C++)
+
+```c++
+#include <iostream>
+#include "arcana/noelle/core/Pragma.h"
+
+int main(int argc, char **argv) {
+  int N = 3;
+  auto p = noelle_pragma_begin("john.doe", "abc", &N, 5);
+  for (int i = 0; i < N; i++) {
+    std::cout << i << "\n";
+  }
+  noelle_pragma_end(p);
+  return 0;
+}
+```
+
+## Example (C)
+
+```c++
+#include <stdio.h>
+#include "arcana/noelle/core/Pragma.h"
+
+int main(int argc, char **argv) {
+  int N = 3;
+  pragma_t p = noelle_pragma_begin("john.doe");
+  noelle_pragma_arg_str(p, "abc");
+  noelle_pragma_arg_ptr(p, &N);
+  noelle_pragma_arg_int(p, 5);
+  for (int i = 0; i < N; i++) {
+    printf("%d\n", i);
+  }
+  noelle_pragma_end(p);
+  return 0;
+}
+```
+## As part of a pipeline with gclang
+
+We don't want any transformation to interfere with pragma functions.
+This is likely to happen unless LLVM is oblivious to their definitions.
+
+```bash
+gclang++ \
+  -c \  # we must produce an object file
+        # because pragmas will be undefined
+  -I $(noelle-config --include) \ # for Pragma.h
+  -O1 \
+  -Xclang \
+  -disable-llvm-passes \
+  -DNOELLE_PRAGMA_BODY_DISABLE  # pragma functions will be
+                                # declared but not defined
+  -o program.o \
+  program.cpp
+get-bc -o program.bc program.o
+
+# Trasformations on `program.bc`
+# ...
+
+noelle-load -PragmaEraser program.bc -o program.bc
+
+```
+The bitcode can now be compiled to a binary.
+
+## Transparency
+
+We don't want our pragma functions to interfere with dependence analyses.
+To achieve transparency, instruct the analysis engine on how to ignore any apparent dependence.
+
+```c++
+#include "arcana/noelle/core/PragmaAnalysis.hpp"
+
+bool TerminatorPass::runOnModule(Module &M) {
+  auto &noelle = getAnalysis<NoellePass>().getNoelle();
+  PragmaAnalysis PA;
+  noelle.addAnalysis(&PA);
+
+  // Let's go!
+}
+```
