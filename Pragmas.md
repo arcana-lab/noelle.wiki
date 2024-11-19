@@ -2,7 +2,7 @@ _WARNING: Not yet integrated in master. Available in branch [pragma](https://git
 
 Noelle provides a set of special functions to mark and delimit code regions, just as you would do with `#pragma`s attached to a compound statement in C/C++.
 
-## Example (C++)
+## Marking source code (C++)
 
 ```c++
 #include <iostream>
@@ -21,7 +21,7 @@ int main(int argc, char **argv) {
 }
 ```
 
-## Example (C)
+## Marking source code (C)
 
 ```c++
 #include <stdio.h>
@@ -43,7 +43,7 @@ int main(int argc, char **argv) {
 }
 
 ```
-## As part of a pipeline with gclang
+## In a pipeline
 
 We don't want any transformation to interfere with pragma functions.
 This is likely to happen unless LLVM is oblivious to their definitions.
@@ -61,6 +61,7 @@ gclang++ \
   -o program.o \
   program.cpp
 get-bc -o program.bc program.o
+noelle-pragma myprogram.bc # prints all noelle pragmas found
 
 # Trasformations on `program.bc`
 # ...
@@ -70,10 +71,7 @@ noelle-load -PragmaEraser program.bc -o program.bc
 ```
 The bitcode can now be compiled to a binary.
 
-## Transparency
-
-We don't want our pragma functions to interfere with dependence analyses.
-To achieve transparency, instruct the analysis engine on how to ignore any apparent dependence.
+## Example pass 1
 
 ```c++
 #include "arcana/noelle/core/PragmaAnalysis.hpp"
@@ -81,7 +79,10 @@ To achieve transparency, instruct the analysis engine on how to ignore any appar
 bool TerminatorPass::runOnModule(Module &M) {
   auto &noelle = getAnalysis<NoellePass>().getNoelle();
   PragmaAnalysis PA;
-  noelle.addAnalysis(&PA);
+  noelle.addAnalysis(&PA); // We don't want our pragma functions to
+                           // interfere with dependence analyses.
+                           // To achieve transparency, instruct the analysis
+                           // engine on how to ignore any apparent dependence.
 
   // Let's go!
   //
@@ -117,5 +118,30 @@ bool TerminatorPass::runOnModule(Module &M) {
     }
     return false;
   });
+}
+```
+
+## Example pass 2
+
+Let's tag a loop tree with a number.
+```c++
+void foo() {
+  auto p = noelle_pragma_begin("loop.tag", 1);
+  for (;;) { }
+  noelle_pragma_end(p);
+}
+```
+Compiler code:
+```c++
+auto LS = someLoopStructure();
+PragmaForest PF(F, "loop.tag");
+auto T = PF.findInnermostPragmaFor(LS->getHeader());
+if (T == nullptr) {
+  // The loop is not contained in any pragma
+} else {
+  auto FirstArg = T->getArguments()[0];
+  int tag;
+  assert(PragmaTree::getIntFromArg(FirstArg, tag));
+  errs() << tag << "\n";
 }
 ```
