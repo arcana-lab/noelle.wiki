@@ -12,7 +12,9 @@ int main(int argc, char **argv) {
   int N = 3;
   auto p = noelle_pragma_begin("john.doe", "abc", &N, 5);
   for (int i = 0; i < N; i++) {
+    auto p2 = noelle_pragma_begin("john.doe.nested");
     std::cout << i << "\n";
+    noelle_pragma_end(p2);
   }
   noelle_pragma_end(p);
   return 0;
@@ -32,11 +34,14 @@ int main(int argc, char **argv) {
   noelle_pragma_arg_ptr(p, &N);
   noelle_pragma_arg_int(p, 5);
   for (int i = 0; i < N; i++) {
+    pragma_t p2 = noelle_pragma_begin("john.doe.nested");
     printf("%d\n", i);
+    noelle_pragma_end(p2);
   }
   noelle_pragma_end(p);
   return 0;
 }
+
 ```
 ## As part of a pipeline with gclang
 
@@ -79,5 +84,38 @@ bool TerminatorPass::runOnModule(Module &M) {
   noelle.addAnalysis(&PA);
 
   // Let's go!
+  //
+  //     begin delimiter     directive    arg0   arg1  arg2
+  //           |                 |         |      |     |
+  //   noelle_pragma_begin ( "john.doe", "abc",  &N,    5 );
+  // 
+  // Suppose we want to redefine N to be 5 at the point where
+  // the pragma is located.
+
+  auto &F = *M.getFunction("main");
+
+  PragmaForest PF(F, "john.doe"); // match all directives starting with john.doe
+                                  // john.doe.nested will be part of the forest
+  if (PF.isEmpty()) {
+    return; // no pragma found
+  }
+
+  IRBuilder<> Builder(M.getContext());
+  PF.print(errs());
+  PF.visitPreOrder([&](PragmaTree *T, auto /*level*/) {
+    auto Args = T->getArguments();
+    StringRef str;
+    bool arg0isString = PragmaTree::getStringFromArg(Args[0], str);
+    if (arg0isString  && str == "abc") {
+      int newIntValue;
+      bool arg2isInt = PragmaTree::getIntFromArg(Args[2], newIntValue);
+      assert(arg2isInt);
+      errs() << "Setting variable to " << newIntValue << "\n";
+  
+      Builder.SetInsertPoint(T->getBeginDelimiter());
+      Builder.CreateStore(/*Val=*/Args[2], /*Ptr=*/Args[1]);
+    }
+    return false;
+  });
 }
 ```
