@@ -52,16 +52,16 @@ This is likely to happen unless LLVM is oblivious to their definitions.
 gclang++ \
   -c \  # we must produce an object file
         # because pragmas will be undefined
-  -I $(noelle-config --include) \ # for Pragma.h
+  -I $(noelle-config --include) \  # for Pragma.h
   -O1 \
   -Xclang \
   -disable-llvm-passes \
-  -DNOELLE_PRAGMA_BODY_DISABLE  # pragma functions will be
-                                # declared but not defined
+  -DNOELLE_PRAGMA_BODY_DISABLE \ # pragma functions will be
+                                 # declared but not defined
   -o program.o \
   program.cpp
 get-bc -o program.bc program.o
-noelle-pragma myprogram.bc # prints all noelle pragmas found
+noelle-pragma myprogram.bc  # prints all noelle pragmas found
 
 # Trasformations on `program.bc`
 # ...
