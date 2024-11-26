@@ -78,7 +78,7 @@ The bitcode can now be compiled to a binary.
 
 bool TerminatorPass::runOnModule(Module &M) {
   auto &noelle = getAnalysis<NoellePass>().getNoelle();
-  PragmaAnalysis PA;
+  arcana::noelle::PragmaAnalysis PA;
   noelle.addAnalysis(&PA); // We don't want our pragma functions to
                            // interfere with dependence analyses.
                            // To achieve transparency, instruct the analysis
@@ -95,8 +95,10 @@ bool TerminatorPass::runOnModule(Module &M) {
 
   auto &F = *M.getFunction("main");
 
-  PragmaForest PF(F, "john.doe"); // match all directives starting with john.doe
-                                  // john.doe.nested will be part of the forest
+  // match all directives starting with john.doe
+  // john.doe.nested will be part of the forest
+  arcana::noelle::PragmaForest PF(F, "john.doe");
+                                  
   if (PF.isEmpty()) {
     return; // no pragma found
   }
@@ -134,7 +136,7 @@ void foo() {
 Compiler code:
 ```c++
 auto LS = someLoopStructure();
-PragmaForest PF(F, "loop.tag");
+arcana::noelle::PragmaForest PF(F, "loop.tag");
 auto T = PF.findInnermostPragmaFor(LS->getHeader());
 if (T == nullptr) {
   // The loop is not contained in any pragma
