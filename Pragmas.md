@@ -95,7 +95,7 @@ bool TerminatorPass::runOnModule(Module &M) {
 
   auto &F = *M.getFunction("main");
 
-  // match all directives starting with john.doe
+  // Match all directives starting with john.doe
   // john.doe.nested will be part of the forest
   arcana::noelle::PragmaForest PF(F, "john.doe");
                                   
