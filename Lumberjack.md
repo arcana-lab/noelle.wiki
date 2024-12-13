@@ -63,7 +63,7 @@ Sections objects follow lexical scope, that is, are closed by their destructors.
 log.info() << "Start\n";
 
 auto g = log.guard();
-g.onExit(LOG_INFO, "Exit\n"); // called by dtor
+g.onExit(LOG_INFO, "End\n"); // called by dtor
 
 log.info() << "Message 1\n";
 {
@@ -78,7 +78,7 @@ log.info() << "Message 1\n";
   }
   log.debug() << "Message 4\n";
 }
-// log.info() << "Exit\n"; // avoid this, use a guard instead
+// log.info() << "End\n"; // avoid this, use a guard instead
 ```
 with verbosity level 2 (debug+info) will produce:
 ```
