@@ -61,7 +61,8 @@ gclang++ \
   -o program.o \
   program.cpp
 get-bc -o program.bc program.o
-noelle-pragma program.bc  # prints all noelle pragmas found
+noelle-norm program.bc -o program_norm.bc # normalize the code (including mem2reg, which promotes pragma_ts)
+noelle-pragma program_norm.bc  # prints all noelle pragmas found
 
 # Trasformations on `program.bc`
 # ...
