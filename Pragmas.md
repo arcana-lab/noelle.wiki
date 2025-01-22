@@ -72,6 +72,24 @@ noelle-load -PragmaEraser program.bc -o program.bc
 ```
 The bitcode can now be compiled to a binary.
 
+## Profiling
+
+Suppose we want to perform a profile-guided optimization of a program with Noelle pragmas. In order to create an executable binary _and_ preserve all pragmas, we can tell the compiler to link against the `libpragma.so` shared library.
+
+```bash
+clang++ \
+  -I $(shell noelle-config --include) \  # for Pragma.h
+  -DNOELLE_PRAGMA_BODY_DISABLE \ # pragma functions will be
+                                 # declared but not defined
+  -L$(noelle-config --prefix)/lib \ # search for shared libraries
+                                    # in this directory
+  -Wl,-rpath=$(noelle-config --prefix)/lib \ # hardcode the path
+                                             # of the directory in the
+                                             # binary
+  -lpragma \ # contains the valid pragma calls (libpragma.so)
+  program.cpp
+```
+
 ## Example pass 1
 
 ```c++
