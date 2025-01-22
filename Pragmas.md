@@ -89,7 +89,7 @@ clang++ \
   -lpragma \ # contains the valid pragma calls (libpragma.so)
   program.cpp
 ```
-The parameter `-Wl,-rpath=...` might not be needed. To check if the binary will find its dependences at runtime check that `libpragma.so` is mapped to a valid file with `ldd a.out`.
+The parameter `-Wl,-rpath=...` might not be needed. To check if the binary will find its dependences at runtime, check whether `libpragma.so` is mapped to a valid file using `ldd a.out`.
 
 ## Example pass 1
 
