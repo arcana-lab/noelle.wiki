@@ -1,5 +1,3 @@
-_WARNING: Not yet integrated in master. See [PR169](https://github.com/arcana-lab/noelle/pull/169)._
-
 # LDGs to DOT graphs
 
 `noelle-ldg-dot` is a tool that, given the ID of a loop in a bitcode, creates its dependence graph and converts it into a DOT (.dot) graph.
